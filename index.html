@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="히메지로온 제구 합창 50회 기념공연 방문 안내 — 일정, 장소, 악보, 준비물">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>히메지 제구 방문 안내</title>
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6EFDF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#201C16">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="히메지 第九">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gothic+A1:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  /* 홋카이도 앱(오늘의 낙원) 형식: 홈 히어로 + 카드 그리드 → 상세 화면, 부드러운 카드.
+     카테고리 강조색 4가지: 하늘(정보) · 초록(장소) · 살구(생활) · 골드(공연). */
+  :root{
+    --bg:#F6EFDF; --surface:#FFFDF7; --surface-2:#EFE4CB; --ink:#201E1D; --ink-dim:#82796A;
+    --pine:#1F6F96; --pine-strong:#3F9FC9; --bark:#56633F; --alert:#C0463B; --border:#EAE0C8;
+    --sky:#1F6F96; --leaf:#56633F; --tint-leaf:#E9F1E1; --tint-sky:#E6F2F8; --tint-gold:#FDF0D9;
+    --shadow: 0 1px 2px rgba(32,30,29,.10), 0 10px 24px rgba(32,30,29,.08);
+    --shadow-soft: 0 1px 3px rgba(32,30,29,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#201C16; --surface:#2B2620; --surface-2:#38312A; --ink:#F5EFE2; --ink-dim:#B7AC98;
+      --pine:#6BB6DC; --pine-strong:#3F9FC9; --bark:#9BAE7C; --alert:#E08277; --border:#443C30;
+      --sky:#6BB6DC; --leaf:#9BAE7C; --tint-leaf:#2F3527; --tint-sky:#23323A; --tint-gold:#3A3022;
+      --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 24px rgba(0,0,0,.3);
+      --shadow-soft: 0 1px 3px rgba(0,0,0,.4);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#201C16; --surface:#2B2620; --surface-2:#38312A; --ink:#F5EFE2; --ink-dim:#B7AC98;
+    --pine:#6BB6DC; --pine-strong:#3F9FC9; --bark:#9BAE7C; --alert:#E08277; --border:#443C30;
+    --sky:#6BB6DC; --leaf:#9BAE7C; --tint-leaf:#2F3527; --tint-sky:#23323A; --tint-gold:#3A3022;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 24px rgba(0,0,0,.3);
+    --shadow-soft: 0 1px 3px rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Gothic A1","Apple SD Gothic Neo",sans-serif;
+    -webkit-font-smoothing:antialiased; min-height:100%;
+  }
+  h1,h2,h3,.view-title,.card-title{ font-family:"Gaegu","Apple SD Gothic Neo",sans-serif; font-weight:700; text-wrap:balance; margin:0; }
+  .mono{ font-family:"IBM Plex Mono",ui-monospace,monospace; font-variant-numeric:tabular-nums; }
+  a{ color:var(--pine-strong); }
+
+  #app{ max-width:560px; margin:0 auto; min-height:100%; display:flex; flex-direction:column; position:relative; }
+
+  /* ---------- Home ---------- */
+  .eyebrow{ font-size:13px; font-weight:800; letter-spacing:.12em; color:var(--bark); display:flex; align-items:center; gap:7px; }
+  .eyebrow svg{ width:11px; height:11px; flex:none; }
+  .hero{ position:relative; height:320px; overflow:hidden; border-radius:0 0 40px 40px;
+    margin-top:calc(-1 * env(safe-area-inset-top, 0px)); }
+  .hero-art{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .hero-gradient{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,30,60,.35) 0%, rgba(20,30,60,0) 40%, rgba(20,30,60,.25) 75%, rgba(20,25,40,.55) 100%); }
+  .hero-top{ position:absolute; top:env(safe-area-inset-top,0px); left:0; right:0; z-index:2; display:flex; align-items:center; justify-content:space-between; padding:20px 20px 0; }
+  .weather-pill{ display:inline-flex; align-items:center; gap:6px; background:rgba(255,253,247,.92); color:#201E1D; font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; box-shadow:var(--shadow-soft); }
+  .weather-dot{ width:6px; height:6px; border-radius:50%; background:#C0463B; display:inline-block; }
+  .hero-menu{ width:34px; height:34px; border-radius:12px; border:none; cursor:pointer; background:rgba(255,253,247,.24); color:#fff; display:flex; align-items:center; justify-content:center; }
+  .hero-menu svg{ width:18px; height:18px; }
+  .hero-text{ position:absolute; left:20px; right:20px; bottom:30px; z-index:2; display:flex; flex-direction:column; gap:8px; }
+  .hero-text .eyebrow{ color:rgba(255,253,247,.92); }
+  .hero-text h1{ color:#FFFDF7; font-size:38px; line-height:1.25; text-shadow:0 2px 16px rgba(15,20,40,.45); }
+
+  .widget-row{ display:flex; gap:12px; padding:0 20px; margin-top:-26px; position:relative; z-index:3; }
+  .widget{ flex:1; text-align:left; border:none; border-radius:24px; padding:14px 16px; cursor:pointer; font-family:inherit; display:flex; flex-direction:column; gap:4px; min-width:0; }
+  .widget-accent{ background:var(--pine-strong); color:#FFFDF7; box-shadow:0 8px 20px rgba(31,111,150,.28); }
+  .widget:not(.widget-accent){ background:var(--surface); color:var(--ink); box-shadow:var(--shadow-soft); flex:0 0 auto; }
+  .widget-label{ font-size:11px; font-weight:800; opacity:.85; }
+  .widget-value{ font-size:20px; font-weight:400; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .widget:not(.widget-accent) .widget-value{ color:var(--leaf); }
+
+  .home-tagline{ color:var(--ink-dim); font-size:14.5px; line-height:1.6; padding:16px 20px 0; margin:0; }
+
+  .card-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:14px 20px 40px; }
+  .card{ background:var(--surface); border:none; border-radius:26px; padding:18px 16px 16px; text-align:left; cursor:pointer;
+    display:flex; flex-direction:column; gap:10px; min-height:118px; box-shadow:var(--shadow); font-family:inherit; color:inherit;
+    transition:transform .15s ease, box-shadow .15s ease; }
+  .card:hover{ transform:translateY(-2px); box-shadow:0 2px 4px rgba(32,30,29,.12), 0 14px 28px rgba(32,30,29,.12); }
+  .card:active{ transform:translateY(0); box-shadow:var(--shadow-soft); }
+  .card:focus-visible{ outline:2px solid var(--pine); outline-offset:2px; }
+  .card-icon{ width:40px; height:40px; border-radius:16px; background:var(--icon-bg,var(--surface-2)); color:var(--icon-fg,var(--ink)); display:flex; align-items:center; justify-content:center; }
+  .card-icon svg{ width:20px; height:20px; }
+  .card[data-cat="blue"]{ --icon-bg:#E6F2F8; --icon-fg:#1F6F96; }
+  .card[data-cat="green"]{ --icon-bg:#EAF3E0; --icon-fg:#56633F; }
+  .card[data-cat="peach"]{ --icon-bg:#FBE9DD; --icon-fg:#B2622D; }
+  .card[data-cat="gold"]{ --icon-bg:#FDF0D9; --icon-fg:#A06D17; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .card[data-cat="blue"]{ --icon-bg:rgba(107,182,220,.18); --icon-fg:#8FCBE8; }
+    :root:not([data-theme="light"]) .card[data-cat="green"]{ --icon-bg:rgba(155,174,124,.18); --icon-fg:#B7CB9A; }
+    :root:not([data-theme="light"]) .card[data-cat="peach"]{ --icon-bg:rgba(224,148,100,.18); --icon-fg:#E8B08C; }
+    :root:not([data-theme="light"]) .card[data-cat="gold"]{ --icon-bg:rgba(212,168,84,.2); --icon-fg:#E8C778; }
+  }
+  :root[data-theme="dark"] .card[data-cat="blue"]{ --icon-bg:rgba(107,182,220,.18); --icon-fg:#8FCBE8; }
+  :root[data-theme="dark"] .card[data-cat="green"]{ --icon-bg:rgba(155,174,124,.18); --icon-fg:#B7CB9A; }
+  :root[data-theme="dark"] .card[data-cat="peach"]{ --icon-bg:rgba(224,148,100,.18); --icon-fg:#E8B08C; }
+  :root[data-theme="dark"] .card[data-cat="gold"]{ --icon-bg:rgba(212,168,84,.2); --icon-fg:#E8C778; }
+  .card-title{ font-size:19px; line-height:1.3; }
+  .card-sub{ font-size:13px; font-weight:500; color:var(--ink-dim); margin-top:-6px; }
+
+  .home-footer{ margin-top:auto; padding:6px 24px 30px; text-align:center; font-size:12px; color:var(--ink-dim); display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .install-btn{ display:inline-flex; align-items:center; gap:8px; background:var(--ink); color:var(--bg); border:none; font-family:inherit; font-size:13.5px; font-weight:700; padding:11px 18px; border-radius:999px; cursor:pointer; box-shadow:var(--shadow-soft); }
+  .install-btn svg{ width:16px; height:16px; }
+
+  /* ---------- Install modal ---------- */
+  .modal-overlay{ display:none; position:fixed; inset:0; z-index:50; background:rgba(20,19,15,.55); align-items:flex-end; justify-content:center; }
+  .modal-overlay.open{ display:flex; }
+  .modal-sheet{ width:100%; max-width:560px; background:var(--surface); color:var(--ink); border-radius:28px 28px 0 0; padding:22px 22px calc(28px + env(safe-area-inset-bottom,0px)); box-shadow:0 -8px 30px rgba(32,30,29,.18); max-height:82vh; overflow-y:auto; }
+  .modal-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  .modal-head h3{ font-size:17px; }
+  .modal-close{ width:30px; height:30px; border-radius:10px; border:none; background:var(--surface-2); display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--ink); flex:none; }
+  .modal-close svg{ width:14px; height:14px; }
+  .os-steps{ display:none; flex-direction:column; gap:12px; }
+  .os-steps.active{ display:flex; }
+  .step-row{ display:flex; gap:10px; font-size:13.5px; line-height:1.6; align-items:flex-start; }
+  .step-num{ flex:none; width:22px; height:22px; border-radius:50%; background:var(--ink); color:var(--bg); font-family:"IBM Plex Mono",monospace; font-size:11px; font-weight:600; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .native-install-btn{ display:none; width:100%; margin-top:6px; align-items:center; justify-content:center; gap:8px; background:var(--ink); color:var(--bg); border:none; border-radius:12px; padding:13px; cursor:pointer; font-family:inherit; font-size:14px; font-weight:700; }
+  .modal-note{ margin-top:16px; font-size:12px; color:var(--ink-dim); line-height:1.6; background:var(--surface-2); border-radius:10px; padding:10px 12px; }
+
+  /* ---------- Subview shell ---------- */
+  .view{ display:none; flex-direction:column; min-height:100%; }
+  .view.active{ display:flex; }
+  .view-header{ position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); display:flex; align-items:center; gap:10px; padding:16px 16px 12px; border-bottom:1px solid var(--border); }
+  body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg); }
+  .back-btn{ display:flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:12px; border:none; background:var(--surface); color:var(--ink); cursor:pointer; flex:none; box-shadow:var(--shadow-soft); }
+  .back-btn svg{ width:16px; height:16px; }
+  .view-title{ font-size:20px; }
+  .view-body{ padding:18px 18px 60px; display:flex; flex-direction:column; gap:18px; }
+
+  .wip-note{ display:flex; gap:8px; align-items:flex-start; background:var(--surface); border:1px dashed var(--alert); color:var(--ink-dim); border-radius:12px; padding:10px 12px; font-size:12.5px; line-height:1.55; }
+  .wip-note b{ color:var(--alert); }
+
+  /* ---------- Schedule ---------- */
+  .day-pills{ display:flex; gap:8px; overflow-x:auto; padding-bottom:2px; }
+  .day-pill{ flex:none; padding:8px 15px; border-radius:14px; border:none; cursor:pointer; font-family:"IBM Plex Mono",monospace; font-size:12.5px; font-weight:600; background:var(--surface); color:var(--ink-dim); box-shadow:var(--shadow-soft); }
+  .day-pill.active{ background:var(--pine-strong); color:#fff; }
+  .day-date-label{ font-weight:800; font-size:13px; color:var(--ink-dim); letter-spacing:.02em; }
+  #schedule-days{ display:flex; flex-direction:column; gap:14px; }
+  .sched-row{ display:flex; gap:12px; align-items:flex-start; }
+  .sched-time{ flex:none; width:50px; padding-top:16px; font-weight:700; font-size:13.5px; color:var(--ink-dim); }
+  .sched-card{ flex:1; min-width:0; border-radius:20px; background:var(--surface); box-shadow:var(--shadow-soft); position:relative; overflow:hidden; }
+  .sched-body{ position:relative; padding:16px; }
+  .sched-badge{ display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; opacity:.85; margin-bottom:6px; }
+  .sched-badge .dot{ width:6px; height:6px; border-radius:50%; background:currentColor; display:inline-block; flex:none; }
+  .sched-title{ font-family:"Gaegu",sans-serif; font-weight:700; font-size:19px; line-height:1.32; }
+  .sched-detail{ font-size:12.5px; color:var(--ink-dim); margin-top:4px; line-height:1.5; }
+  .sched-card.next-main{ background:var(--pine-strong); color:#fff; box-shadow:0 8px 20px rgba(31,111,150,.28); }
+  .sched-card.next-main .sched-detail{ color:rgba(255,255,255,.88); }
+  .sched-card.tint-leaf{ background:var(--tint-leaf); }
+  .sched-card.tint-sky{ background:var(--tint-sky); }
+  .sched-card.tint-gold{ background:var(--tint-gold); }
+
+  /* ---------- Cards & lists ---------- */
+  .info-card{ background:var(--surface); border-radius:20px; padding:18px; box-shadow:var(--shadow-soft); }
+  .info-card h3{ font-size:17px; color:var(--ink); margin-bottom:10px; }
+  .section-label{ font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.08em; color:var(--bark); margin-bottom:6px; font-weight:600; }
+  .checklist{ display:flex; flex-direction:column; }
+  .check-item{ display:flex; gap:10px; align-items:flex-start; padding:10px 4px; border-top:1px solid var(--border); cursor:pointer; }
+  .check-item:first-child{ border-top:none; }
+  .check-item input{ appearance:none; -webkit-appearance:none; width:18px; height:18px; border-radius:5px; border:1.5px solid var(--ink-dim); flex:none; margin:2px 0 0; display:grid; place-content:center; cursor:pointer; background:var(--surface); }
+  .check-item input::after{ content:""; width:9px; height:5px; border:2px solid var(--surface); border-top:0; border-right:0; transform:rotate(-45deg) translate(1px,-1px); opacity:0; }
+  .check-item input:checked{ background:var(--leaf); border-color:var(--leaf); }
+  .check-item input:checked::after{ opacity:1; }
+  .check-item input:focus-visible{ outline:2px solid var(--pine); outline-offset:2px; }
+  .check-text{ font-size:14px; line-height:1.5; }
+  .check-item input:checked + .check-text{ color:var(--ink-dim); text-decoration:line-through; }
+  .progress-pill{ align-self:flex-start; font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:600; background:var(--surface); color:var(--leaf); padding:6px 12px; border-radius:999px; box-shadow:var(--shadow-soft); }
+  .rule-list{ display:flex; flex-direction:column; gap:10px; }
+  .rule{ display:flex; gap:10px; font-size:13.5px; line-height:1.6; }
+  .rule-num{ flex:none; width:20px; height:20px; border-radius:50%; background:var(--surface-2); color:var(--pine-strong); font-family:"IBM Plex Mono",monospace; font-size:11px; font-weight:600; display:flex; align-items:center; justify-content:center; margin-top:1.5px; }
+  .rule b{ color:var(--ink); }
+  .callout{ background:var(--surface-2); border-radius:12px; padding:12px 14px; font-size:12.5px; color:var(--ink-dim); line-height:1.6; }
+  .callout b{ color:var(--ink); }
+  .kv-row{ display:grid; grid-template-columns:78px minmax(0,1fr); gap:10px; font-size:13.5px; line-height:1.6; padding:9px 0; border-top:1px solid var(--border); }
+  .kv-row:first-of-type{ border-top:none; padding-top:0; }
+  .kv-row dt{ font-weight:800; color:var(--ink); }
+  .kv-row dd{ margin:0; color:var(--ink-dim); }
+  .kv-row dd b{ color:var(--ink); }
+
+  /* ---------- Places ---------- */
+  .map-embed{ position:relative; display:block; border-radius:20px; overflow:hidden; box-shadow:var(--shadow); text-decoration:none; transition:transform .15s ease; background:#E8E6E1; }
+  .map-embed img{ display:block; width:100%; height:auto; }
+  .map-embed:hover{ transform:translateY(-2px); }
+  .map-embed:focus-visible{ outline:2px solid var(--pine); outline-offset:2px; }
+  .map-embed-badge{ position:absolute; right:10px; bottom:10px; display:inline-flex; align-items:center; gap:6px; background:var(--ink); color:var(--bg); font-family:"IBM Plex Mono",monospace; font-size:11px; padding:7px 11px; border-radius:999px; }
+  .map-embed-badge svg{ width:12px; height:12px; }
+  .map-caption{ font-size:12px; color:var(--ink-dim); line-height:1.6; margin:-6px 0 0; }
+  .place-card{ background:var(--surface); border-radius:20px; padding:18px; box-shadow:var(--shadow-soft); display:flex; flex-direction:column; gap:8px; }
+  .place-card h3{ font-size:19px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .place-tag{ font-family:"IBM Plex Mono",monospace; font-size:10.5px; background:var(--tint-sky); color:var(--sky); padding:2px 7px; border-radius:6px; letter-spacing:.03em; font-weight:600; }
+  .place-card p{ font-size:13.5px; line-height:1.65; color:var(--ink-dim); margin:0; }
+  .jp{ font-size:14px; background:var(--surface-2); border-radius:12px; padding:10px 12px; line-height:1.6; color:var(--ink); user-select:all; }
+  .btn-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip-btn{ display:inline-flex; align-items:center; gap:6px; border:none; background:var(--surface-2); color:var(--ink); font-family:inherit; font-size:12.5px; font-weight:700; padding:8px 12px; border-radius:999px; cursor:pointer; text-decoration:none; }
+  .chip-btn.primary{ background:var(--ink); color:var(--bg); }
+  .chip-btn:focus-visible{ outline:2px solid var(--pine); outline-offset:2px; }
+  .place-links{ display:flex; flex-direction:column; gap:6px; margin-top:4px; padding-top:10px; border-top:1px solid var(--border); }
+  .place-links a{ font-size:12.5px; font-weight:700; text-decoration:none; }
+  .place-links a:hover{ text-decoration:underline; }
+
+  /* ---------- Scores ---------- */
+  .score-card{ display:grid; grid-template-columns:92px minmax(0,1fr); gap:14px; align-items:start; }
+  .thumb{ padding:0; border:none; border-radius:14px; overflow:hidden; background:#FFFFFF; cursor:zoom-in; width:92px; aspect-ratio:3/4; box-shadow:var(--shadow-soft); }
+  .thumb img{ width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+  .thumb:focus-visible{ outline:2px solid var(--pine); outline-offset:2px; }
+  .score-body{ display:flex; flex-direction:column; gap:8px; min-width:0; }
+  .score-body p{ margin:0; font-size:13px; color:var(--ink-dim); line-height:1.6; }
+  .score-body audio{ width:100%; height:36px; }
+  .viewer{ position:fixed; inset:0; z-index:60; background:#2A2D33; display:flex; flex-direction:column; }
+  .v-bar{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; background:#16181C; color:#F2F3F5;
+    padding:calc(env(safe-area-inset-top,0px) + 8px) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px)); }
+  .v-title{ flex:1 1 120px; min-width:0; display:flex; flex-direction:column; line-height:1.3; }
+  .v-title b{ font-family:"Gaegu",sans-serif; font-size:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .v-title span{ font-size:12px; opacity:.7; font-variant-numeric:tabular-nums; }
+  .v-tools{ display:flex; align-items:center; gap:6px; }
+  #v-zoom{ font-family:"IBM Plex Mono",monospace; font-size:12px; min-width:44px; text-align:center; }
+  .vbtn{ background:#2E3138; color:#F2F3F5; border:0; border-radius:10px; min-width:36px; height:36px; font-size:18px; cursor:pointer; font-family:inherit; }
+  .vbtn.wide{ font-size:13px; padding:0 10px; font-weight:700; }
+  .vbtn:focus-visible{ outline:2px solid #6BB6DC; }
+  .v-scroll{ flex:1; overflow:auto; -webkit-overflow-scrolling:touch; padding-bottom:env(safe-area-inset-bottom,0px); }
+  .v-pages{ display:flex; flex-direction:column; gap:10px; padding:10px; margin:0 auto; width:100%; max-width:900px; }
+  .v-pages img{ width:100%; max-width:none; display:block; background:#FFFFFF; border-radius:2px; }
+  body.locked{ overflow:hidden; }
+
+  /* ---------- Weather ---------- */
+  .wx-wrap{ padding:18px 20px 0; display:flex; flex-direction:column; gap:8px; }
+  .wx-head{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .wx-head a{ font-size:11.5px; color:var(--ink-dim); text-decoration:none; }
+  .wx-head a:hover{ text-decoration:underline; }
+  .wx-strip{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+  .wx-cell{ background:var(--surface); border-radius:18px; padding:10px 6px; box-shadow:var(--shadow-soft); display:flex; flex-direction:column; align-items:center; gap:2px; text-align:center; min-width:0; }
+  .wx-cell.today{ outline:2px solid var(--pine-strong); }
+  .wx-date{ font-family:"IBM Plex Mono",monospace; font-size:11.5px; font-weight:600; color:var(--ink-dim); }
+  .wx-icon{ font-size:22px; line-height:1.2; }
+  .wx-temp{ font-family:"IBM Plex Mono",monospace; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .wx-temp .lo{ color:var(--sky); }
+  .wx-temp .hi{ color:var(--alert); }
+  .wx-pop{ font-size:11px; color:var(--ink-dim); }
+  .wx-day{ display:flex; align-items:center; gap:12px; background:var(--surface); border-radius:18px; padding:12px 14px; box-shadow:var(--shadow-soft); }
+  .wx-day .wx-icon{ font-size:28px; }
+  .wx-day b{ font-size:14px; }
+  .wx-day span{ font-size:12.5px; color:var(--ink-dim); }
+  .wx-day:empty{ display:none; }
+
+  .member-sum{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .member-sum .stat{ background:var(--surface); border-radius:18px; padding:12px; box-shadow:var(--shadow-soft); display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .member-sum b{ font-size:22px; color:var(--pine-strong); }
+  .member-sum span{ font-size:12px; color:var(--ink-dim); font-weight:700; }
+
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body>
+
+
+<div id="app">
+
+  <!-- ============ HOME ============ -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <svg class="hero-art" viewBox="0 0 560 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2B3F7A"/><stop offset=".55" stop-color="#6E7FB8"/><stop offset="1" stop-color="#F3C9A8"/>
+          </linearGradient>
+        </defs>
+        <rect width="560" height="320" fill="url(#sky)"/>
+        <circle cx="440" cy="92" r="26" fill="#FFF4DA" opacity=".85"/>
+        <!-- 히메지성 실루엣 (백로성) -->
+        <g fill="#F7F4EE">
+          <rect x="214" y="250" width="132" height="70"/>
+          <polygon points="190,252 370,252 352,236 208,236"/>
+          <rect x="226" y="206" width="108" height="32"/>
+          <polygon points="206,210 354,210 336,194 224,194"/>
+          <rect x="240" y="168" width="80" height="28"/>
+          <polygon points="222,172 338,172 322,156 238,156"/>
+          <rect x="252" y="134" width="56" height="24"/>
+          <polygon points="236,138 324,138 310,122 250,122"/>
+          <polygon points="262,124 298,124 280,104"/>
+          <rect x="116" y="262" width="80" height="58"/>
+          <polygon points="100,264 212,264 198,250 114,250"/>
+          <rect x="364" y="266" width="74" height="54"/>
+          <polygon points="350,268 452,268 438,254 364,254"/>
+        </g>
+        <g fill="#3A4566" opacity=".55">
+          <rect x="236" y="216" width="8" height="10"/><rect x="262" y="216" width="8" height="10"/><rect x="290" y="216" width="8" height="10"/><rect x="316" y="216" width="8" height="10"/>
+          <rect x="252" y="176" width="7" height="9"/><rect x="276" y="176" width="7" height="9"/><rect x="300" y="176" width="7" height="9"/>
+          <rect x="266" y="140" width="6" height="8"/><rect x="288" y="140" width="6" height="8"/>
+        </g>
+        <path d="M0 300 C80 284 160 296 240 290 C330 284 420 300 560 286 L560 320 L0 320 Z" fill="#2F4A3A" opacity=".85"/>
+      </svg>
+      <div class="hero-gradient"></div>
+      <div class="hero-top">
+        <span class="weather-pill"><span class="weather-dot"></span><span id="wx-pill">히메지 · 효고현</span></span>
+        <button class="hero-menu" type="button" onclick="openInstallModal()" aria-label="앱처럼 설치하기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+      <div class="hero-text">
+        <span class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg><span id="day-eyebrow-text">히메지 第九 50회</span></span>
+        <h1>히메지에<br>함께 노래하러 가요</h1>
+      </div>
+    </div>
+
+
+    <div class="wx-wrap">
+      <div class="wx-head"><span class="section-label" style="margin:0">히메지 날씨</span><a id="wx-src" href="https://tenki.jp/forecast/6/31/6310/28201/10days.html" target="_blank" rel="noopener"></a></div>
+      <div class="wx-strip" id="wx-strip"></div>
+    </div>
+
+
+    <div class="card-grid">
+      <button class="card" data-cat="blue" type="button" onclick="showView('schedule')">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+        <span class="card-title">일정표</span>
+        <span class="card-sub">오공 기준 4일</span>
+      </button>
+      <button class="card" data-cat="green" type="button" onclick="showView('places')">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+        <span class="card-title">장소 · 지도</span>
+        <span class="card-sub">숙소 · 연습장 · 공연장</span>
+      </button>
+      <button class="card" data-cat="gold" type="button" onclick="showView('concert')">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>
+        <span class="card-title">공연 · 교류회</span>
+        <span class="card-sub">12/6 아크리에 히메지</span>
+      </button>
+      <button class="card" data-cat="blue" type="button" onclick="showView('scores')">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+        <span class="card-title">악보 · 음원</span>
+        <span class="card-sub">크게 보기 · 저장</span>
+      </button>
+      <button class="card" data-cat="green" type="button" onclick="showView('packing')">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8V6a4 4 0 0 1 8 0v2"/><rect x="4.5" y="8" width="15" height="12.5" rx="2.5"/><path d="M9 13l2 2 4-4"/></svg></span>
+        <span class="card-title">준비물</span>
+        <span class="card-sub">체크리스트</span>
+      </button>
+      <button class="card" data-cat="peach" type="button" onclick="showView('dress')">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l4 3 4-3 4 4-3 3v10H7V10L4 7z"/></svg></span>
+        <span class="card-title">의상 · 수하물</span>
+        <span class="card-sub">공연복 · 짐 규정</span>
+      </button>
+      <button class="card" data-cat="peach" type="button" onclick="showView('tour')">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11a7.5 6 0 0 0 15 0z"/><path d="M4.5 11h15"/><path d="M9 7c0-1.5 1-2.5 1-4M14 7c0-1.5 1-2.5 1-4"/></svg></span>
+        <span class="card-title">관광 · 맛집</span>
+        <span class="card-sub">12/5 자유시간</span>
+      </button>
+      <button class="card" data-cat="green" type="button" onclick="showView('members')">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9.5" r="2.3"/><path d="M15.5 14.3c2.6-.4 5 1.4 5 4.2"/></svg></span>
+        <span class="card-title">참가자 명단</span>
+        <span class="card-sub">오공 11 · 큰들 6</span>
+      </button>
+    </div>
+
+    <div class="home-footer">
+      <button class="install-btn" type="button" onclick="openInstallModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M11 18h2"/></svg>
+        홈 화면에 앱처럼 추가하기
+      </button>
+      <span>오늘공동체 합창단 · 바뀌는 내용은 바로 업데이트해요</span>
+    </div>
+  </section>
+
+  <!-- ============ INSTALL MODAL ============ -->
+  <div class="modal-overlay" id="install-modal" onclick="if(event.target===this) closeInstallModal()">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="install-title">
+      <div class="modal-head">
+        <h3 id="install-title">홈 화면에 추가하기</h3>
+        <button class="modal-close" type="button" onclick="closeInstallModal()" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="os-steps" id="steps-ios">
+        <div class="step-row"><span class="step-num">1</span><span>사파리 하단(또는 상단) <b>공유 버튼</b>(⬆️ 네모)을 눌러주세요.</span></div>
+        <div class="step-row"><span class="step-num">2</span><span>메뉴에서 <b>"홈 화면에 추가"</b>를 선택해주세요.</span></div>
+        <div class="step-row"><span class="step-num">3</span><span>오른쪽 위 <b>"추가"</b>를 누르면 완료예요. 홈 화면에 아이콘이 생겨요.</span></div>
+      </div>
+      <div class="os-steps" id="steps-android">
+        <div class="step-row"><span class="step-num">1</span><span>크롬 오른쪽 위 <b>점 3개 메뉴</b>를 눌러주세요.</span></div>
+        <div class="step-row"><span class="step-num">2</span><span><b>"홈 화면에 추가"</b> 또는 <b>"앱 설치"</b>를 선택해주세요.</span></div>
+        <div class="step-row"><span class="step-num">3</span><span>안내에 따라 <b>"추가"</b>를 누르면 완료예요.</span></div>
+        <button class="native-install-btn" id="install-native-btn" type="button" onclick="nativeInstall()">지금 바로 설치하기</button>
+      </div>
+      <div class="os-steps" id="steps-etc">
+        <div class="step-row"><span class="step-num">1</span><span>이 링크를 <b>휴대폰의 사파리(아이폰) 또는 크롬(안드로이드)</b>에서 열어주세요.</span></div>
+        <div class="step-row"><span class="step-num">2</span><span>브라우저의 공유 · 메뉴 버튼에서 <b>"홈 화면에 추가"</b>를 선택하면 앱처럼 아이콘이 생겨요.</span></div>
+      </div>
+      <div class="modal-note">한 번 추가해두면 아이콘만 눌러서 바로 열 수 있고, 열 때마다 최신 내용으로 보여줘요.</div>
+    </div>
+  </div>
+
+  <!-- ============ SCHEDULE ============ -->
+  <section class="view" id="view-schedule">
+    <div class="view-header">
+      <button class="back-btn" type="button" onclick="showView('home')" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="view-title">일정표</span>
+    </div>
+    <div class="view-body">
+      <div class="day-pills" id="day-pills"></div>
+      <div class="day-date-label" id="day-date-label"></div>
+      <div class="wx-day" id="wx-day"></div>
+      <div id="schedule-days"></div>
+    </div>
+  </section>
+
+  <!-- ============ PLACES ============ -->
+  <section class="view" id="view-places">
+    <div class="view-header">
+      <button class="back-btn" type="button" onclick="showView('home')" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="view-title">장소 · 지도</span>
+    </div>
+    <div class="view-body">
+      <a class="map-embed" href="https://maps.app.goo.gl/X371rAdMpwySBUvZ9" target="_blank" rel="noopener" aria-label="2026 히메지로온 지도를 구글 지도에서 자세히 보기">
+        <img src="scores/map.jpg" alt="히메지 시내 지도 미리보기 — 히메지성, 가톨릭 히메지교회, 호텔 몬토레 히메지(60 Ekimaecho), 아크리에 히메지 핀 표시" width="580" height="440">
+        <span class="map-embed-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>구글 지도에서 자세히 보기</span>
+      </a>
+      <p class="map-caption">지도를 누르면 구글 지도 「2026 히메지로온」 목록이 열려요. 빨간 핀 4곳: 히메지성 · 가톨릭 히메지교회 · 호텔(60 Ekimaecho) · 아크리에 히메지. 호텔과 공연장은 히메지역 근처예요.</p>
+
+      <div class="place-card">
+        <h3>호텔 몬토레 히메지 <span class="place-tag">숙소 · 12/4~</span></h3>
+        <div class="jp">〒670-0927 兵庫県姫路市駅前町60<br>ホテルモントレ姫路</div>
+        <p>JR 히메지역 바로 앞. 3인 1실, 조식 포함. 12/4 도착하면 짐만 먼저 맡겨요.</p>
+        <div class="btn-row">
+          <a class="chip-btn primary" href="https://www.google.com/maps/search/?api=1&query=%E3%83%9B%E3%83%86%E3%83%AB%E3%83%A2%E3%83%B3%E3%83%88%E3%83%AC%E5%A7%AB%E8%B7%AF" target="_blank" rel="noopener">지도 열기 ↗</a>
+          <button class="chip-btn" type="button" data-copy="兵庫県姫路市駅前町60 ホテルモントレ姫路">주소 복사</button>
+        </div>
+      </div>
+
+      <div class="place-card">
+        <h3>가톨릭 히메지교회 <span class="place-tag">연습 · 12/4 18:45</span></h3>
+        <div class="jp">〒670-0012 兵庫県姫路市本町68<br>カトリック姫路教会</div>
+        <p>히메지성 동쪽. 합창 최종연습과 한일 참가자 인사 · ☎ +81 79-222-0043</p>
+        <div class="btn-row">
+          <a class="chip-btn primary" href="https://www.google.com/maps/search/?api=1&query=%E3%82%AB%E3%83%88%E3%83%AA%E3%83%83%E3%82%AF%E5%A7%AB%E8%B7%AF%E6%95%99%E4%BC%9A" target="_blank" rel="noopener">지도 열기 ↗</a>
+          <button class="chip-btn" type="button" data-copy="兵庫県姫路市本町68 カトリック姫路教会">주소 복사</button>
+        </div>
+      </div>
+
+      <div class="place-card">
+        <h3>아크리에 히메지 <span class="place-tag">공연 · 12/6 10:30</span></h3>
+        <div class="jp">兵庫県姫路市神屋町143-2<br>アクリエひめじ 大ホール</div>
+        <p>공연장 대공연장. 10:30 집결 · ☎ 079-263-8082</p>
+        <div class="btn-row">
+          <a class="chip-btn primary" href="https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%82%AF%E3%83%AA%E3%82%A8%E3%81%B2%E3%82%81%E3%81%98" target="_blank" rel="noopener">지도 열기 ↗</a>
+          <button class="chip-btn" type="button" data-copy="兵庫県姫路市神屋町143-2 アクリエひめじ">주소 복사</button>
+        </div>
+      </div>
+
+      <div class="place-card">
+        <h3>히메지성 <span class="place-tag">투어 · 12/5 14:00</span></h3>
+        <div class="jp">兵庫県姫路市本町68<br>姫路城</div>
+        <p>로온 가이드 3인과 함께 14:00~16:00 투어.</p>
+        <div class="btn-row">
+          <a class="chip-btn primary" href="https://www.google.com/maps/search/?api=1&query=%E5%A7%AB%E8%B7%AF%E5%9F%8E" target="_blank" rel="noopener">지도 열기 ↗</a>
+        </div>
+      </div>
+      <div class="callout">🚕 택시를 탈 때는 회색 칸의 <b>일본어 주소</b>를 기사님께 보여 주세요.</div>
+    </div>
+  </section>
+
+  <!-- ============ CONCERT ============ -->
+  <section class="view" id="view-concert">
+    <div class="view-header">
+      <button class="back-btn" type="button" onclick="showView('home')" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="view-title">공연 · 교류회</span>
+    </div>
+    <div class="view-body">
+      <div class="info-card">
+        <div class="section-label">CONCERT</div>
+        <h3>히메지로온 제구(第九) 합창 50회 기념공연</h3>
+        <dl style="margin:0">
+          <div class="kv-row"><dt>일시</dt><dd><b>2026년 12월 6일(일) 15:00~16:30</b></dd></div>
+          <div class="kv-row"><dt>장소</dt><dd>아크리에 히메지 대공연장</dd></div>
+          <div class="kv-row"><dt>지휘</dt><dd>마키무라 쿠니히코 (牧村邦彦)</dd></div>
+          <div class="kv-row"><dt>연주</dt><dd>간사이 필하모니 관현악단</dd></div>
+          <div class="kv-row"><dt>앙코르</dt><dd>제9가 끝나면 바로 「아름다운 사람」을 오케스트라와 다 같이 불러요 (일본어). 퇴장할 시간이 없으니 입 모양은 꼭 맞춰요.</dd></div>
+        </dl>
+      </div>
+      <div class="info-card">
+        <h3>공연 날 흐름</h3>
+        <div class="rule-list">
+          <div class="rule"><span class="rule-num">1</span><span><b>10:30</b> 아크리에 히메지 집결 · 연습</span></div>
+          <div class="rule"><span class="rule-num">2</span><span><b>12:40</b> 전 출연자 인사 · 오케스트라와 최종 리허설 30분</span></div>
+          <div class="rule"><span class="rule-num">3</span><span><b>13:00</b> 로온 도시락 점심 · 공연장에서 의상 갈아입고 대기</span></div>
+          <div class="rule"><span class="rule-num">4</span><span><b>15:00</b> 제9 합창 공연</span></div>
+          <div class="rule"><span class="rule-num">5</span><span>공연 후 교류회 → 간사이공항으로 이동</span></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="section-label">AFTER PARTY</div>
+        <h3>교류회</h3>
+        <div class="rule-list">
+          <div class="rule"><span class="rule-num">·</span><span>일본 참가자 <b>200명 전원과 함께 식사</b>하는 교류회예요. 이런 형식은 처음이래요.</span></div>
+          <div class="rule"><span class="rule-num">·</span><span>한국 참가자 <b>소감 발표</b> 순서가 있을 수 있어요.</span></div>
+          <div class="rule"><span class="rule-num">·</span><span>그때 한국 참가자 노래로 <b>「후루사토」</b>를 불러요. 악보는 「악보 · 음원」에 있어요.</span></div>
+        </div>
+      </div>
+      <div class="callout">🎁 로온 분들 중에 한국 참가자에게 개인적으로 선물을 주시는 분들이 있어요. 받기만 하지 않도록 <b>작은 선물 2~3개</b>를 챙겨 주세요.</div>
+    </div>
+  </section>
+
+  <!-- ============ SCORES ============ -->
+  <section class="view" id="view-scores">
+    <div class="view-header">
+      <button class="back-btn" type="button" onclick="showView('home')" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="view-title">악보 · 음원</span>
+    </div>
+    <div class="view-body">
+      <div class="info-card score-card">
+        <button class="thumb" type="button" data-open="beautiful" aria-label="아름다운 사람 악보 크게 보기"><img src="scores/beautiful-03.jpg" alt="아름다운 사람 악보 미리보기" loading="lazy"></button>
+        <div class="score-body">
+          <h3 style="margin:0">아름다운 사람</h3>
+          <p>제9 끝나고 오케스트라와 다 같이 (일본어). 한글 발음 들어간 악보 10쪽.</p>
+          <audio controls preload="none" src="scores/beautiful.mp3"></audio>
+          <div class="btn-row">
+            <button class="chip-btn primary" type="button" data-open="beautiful">크게 보기</button>
+            <button class="chip-btn" type="button" data-save="pdf:beautiful" data-name="아름다운 사람_한글발음.pdf">PDF 저장</button>
+          </div>
+        </div>
+      </div>
+      <div class="info-card score-card">
+        <button class="thumb" type="button" data-open="furusato" aria-label="후루사토 악보 크게 보기"><img src="scores/furusato.jpg" alt="후루사토 악보 미리보기" loading="lazy"></button>
+        <div class="score-body">
+          <h3 style="margin:0">후루사토 (ふるさと, 고향)</h3>
+          <p>교류회에서 한국 참가자 노래로. G장조 3/4박자, 일본어 1~3절 한글 발음 + 한국어 가사.</p>
+          <div class="btn-row">
+            <button class="chip-btn primary" type="button" data-open="furusato">크게 보기</button>
+            <button class="chip-btn" type="button" data-save="pdf:furusato" data-name="후루사토_악보.pdf">PDF 저장</button>
+            <button class="chip-btn" type="button" data-save="scores/furusato.jpg" data-name="후루사토_악보.jpg">이미지 저장</button>
+          </div>
+        </div>
+      </div>
+      <div class="callout" id="dl-note">저장 버튼을 누르면 확인 창이 떠요. 휴대폰에서는 공유 메뉴로 사진 · 파일에 저장할 수 있어요.</div>
+    </div>
+  </section>
+
+  <!-- ============ PACKING ============ -->
+  <section class="view" id="view-packing">
+    <div class="view-header">
+      <button class="back-btn" type="button" onclick="showView('home')" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="view-title">준비물</span>
+    </div>
+    <div class="view-body">
+      <span class="progress-pill" id="progress">0 / 0 챙김</span>
+      <div class="info-card">
+        <div class="section-label">꼭 챙길 것</div>
+        <div class="checklist">
+          <label class="check-item"><input type="checkbox" id="p-passport"><span class="check-text">여권 (유효기간 확인)</span></label>
+          <label class="check-item"><input type="checkbox" id="p-score"><span class="check-text">합창 악보 (베토벤 9번)</span></label>
+          <label class="check-item"><input type="checkbox" id="p-dress"><span class="check-text">공연 의상 · 신발 + 담아 갈 가방</span></label>
+          <label class="check-item"><input type="checkbox" id="p-gift"><span class="check-text">개인 작은 선물 2~3개</span></label>
+          <label class="check-item"><input type="checkbox" id="p-money"><span class="check-text">엔화 또는 해외결제 카드</span></label>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="section-label">생활</div>
+        <div class="checklist">
+          <label class="check-item"><input type="checkbox" id="p-adapter"><span class="check-text">110V 돼지코 어댑터 · 휴대폰 충전기</span></label>
+          <label class="check-item"><input type="checkbox" id="p-pajama"><span class="check-text">따뜻한 잠옷 (숙소가 추울 수 있어요)</span></label>
+          <label class="check-item"><input type="checkbox" id="p-shoes"><span class="check-text">편한 운동화 (많이 걸어요)</span></label>
+          <label class="check-item"><input type="checkbox" id="p-umbrella"><span class="check-text">우산</span></label>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="section-label">단체로 준비해요</div>
+        <div class="callout">200명 과자 선물, 지휘자 선물, 비상약(감기약 · 소화제 · 지사제)은 단체로 준비해요.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DRESS & BAGS ============ -->
+  <section class="view" id="view-dress">
+    <div class="view-header">
+      <button class="back-btn" type="button" onclick="showView('home')" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="view-title">의상 · 수하물</span>
+    </div>
+    <div class="view-body">
+      <div class="info-card">
+        <h3>👔 공연 의상 <span style="font-family:'Gothic A1';font-size:12px;color:var(--ink-dim);font-weight:500">진주 공연과 같아요</span></h3>
+        <dl style="margin:0">
+          <div class="kv-row"><dt>여성</dt><dd>흰색 긴팔 블라우스 (아이보리 · 7부 가능, 비치는 소재 X, 치마 안에 넣기) + <b>복숭아뼈까지 오는 검정 치마</b></dd></div>
+          <div class="kv-row"><dt>남성</dt><dd>검정 정장 위아래, 흰 와이셔츠, <b>검정 나비넥타이</b></dd></div>
+          <div class="kv-row"><dt>신발</dt><dd>검정 구두가 기본. 올 검정 운동화도 괜찮고, 샌들은 검정 양말 필수. 대기가 길어서 편한 신발을 권해요.</dd></div>
+          <div class="kv-row"><dt>갈아입기</dt><dd>공연 당일 공연장에서 갈아입어요.</dd></div>
+        </dl>
+      </div>
+      <div class="info-card">
+        <h3>🧳 수하물</h3>
+        <dl style="margin:0">
+          <div class="kv-row"><dt>갈 때</dt><dd>에어서울 RS0301 · <b>위탁 15kg</b></dd></div>
+          <div class="kv-row"><dt>올 때</dt><dd>아시아나 OZ0117 · <b>위탁 1개</b></dd></div>
+          <div class="kv-row"><dt>기내</dt><dd>10kg 이하 + 작은 가방 1개</dd></div>
+        </dl>
+      </div>
+      <div class="info-card">
+        <h3>🔋 꼭 기억하기</h3>
+        <div class="rule-list">
+          <div class="rule"><span class="rule-num">1</span><span>액체 · 젤 · 스프레이, 칼, 손톱깎이는 <b>기내 반입 금지</b>예요.</span></div>
+          <div class="rule"><span class="rule-num">2</span><span>보조배터리, 배터리 달린 고데기, 노트북은 <b>위탁 금지</b>. 꼭 기내로 들고 타요.</span></div>
+          <div class="rule"><span class="rule-num">3</span><span>입국 · 세관 신고서는 <b>현지에서 종이로 작성</b>해요 (QR로 미리 하면 줄이 더 길어요).</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOUR ============ -->
+  <section class="view" id="view-tour">
+    <div class="view-header">
+      <button class="back-btn" type="button" onclick="showView('home')" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="view-title">관광 · 맛집</span>
+    </div>
+    <div class="view-body">
+      <div class="wip-note"><span>🗓</span><span><b>12/5(토)</b> 정해진 일정은 14:00~16:00 히메지성 투어(로온 가이드 3인)뿐이에요. 나머지는 자유롭게!</span></div>
+
+      <div class="section-label" style="margin-bottom:-8px">볼만한 곳</div>
+      <div class="place-card">
+        <h3>히메지성 <span class="place-tag">2시간 이상</span></h3>
+        <p>14:00~16:00 로온 가이드 3인과 함께 투어해요. 따로 여유 있게 보려면 2시간 이상 잡으세요.</p>
+      </div>
+      <div class="place-card">
+        <h3>코코엔 <span class="place-tag">단풍 축제 ~12/6</span></h3>
+        <p>히메지성에서 걸어갈 수 있는 1만 평 규모 일본 정원. 해 지기 전에 들어가 해 질 때까지 보는 것도 좋아요. 18시 · 19시 미니 콘서트가 있고, 돼지고기 샤브샤브 세트를 파는 식당도 붙어 있어요.</p>
+        <div class="place-links">
+          <a href="https://harimap.com/himeji-kokoen-momijie-2026/" target="_blank" rel="noopener">🔗 단풍 축제 안내</a>
+          <a href="https://www.himeji-machishin.jp/ryokka/kokoen/info_detail.php?eid=00304" target="_blank" rel="noopener">🔗 정원 안 식당</a>
+        </div>
+      </div>
+      <div class="place-card">
+        <h3>히메지성 일루미네이션 <span class="place-tag">배 3,000엔</span></h3>
+        <p>성 앞 야간 조명. 걸으면서 봐도 되고 배를 타고 볼 수도 있어요.</p>
+        <div class="place-links"><a href="https://kobebrighten.com/ko/events/himeji-otemae-castle-illumination/" target="_blank" rel="noopener">🔗 일루미네이션 안내</a></div>
+      </div>
+      <div class="place-card">
+        <h3>쇼사산 로프웨이 <span class="place-tag">1인 1,700엔</span></h3>
+        <p>히메지역에서 버스 타고 가서 로프웨이로 올라가요 (버스+로프웨이 합친 값). 히메지 전망과 엔교지(절, 영화 「라스트 사무라이」 촬영지)를 보는 코스로 1~2시간.</p>
+        <div class="place-links"><a href="https://www.mt-shosha.info/kr.html#a05" target="_blank" rel="noopener">🔗 쇼사산 안내 (한국어)</a></div>
+      </div>
+
+      <div class="section-label" style="margin-bottom:-8px">카페</div>
+      <div class="place-card">
+        <h3>히메지성 근처 카페 5곳</h3>
+        <p>레트로 건물과 말차를 즐길 수 있는 곳들.</p>
+        <div class="place-links"><a href="https://visit-himeji.com/ko/trip-ideas/retro-buildings-and-authentic-matcha-5-cafes-near-himeji-castle/" target="_blank" rel="noopener">🔗 카페 모음 (한국어)</a></div>
+      </div>
+
+      <div class="section-label" style="margin-bottom:-8px">점심</div>
+      <div class="place-card">
+        <h3>갓스이켄 <span class="place-tag">코코엔 · 성 근처</span></h3>
+        <div class="place-links"><a href="https://tabelog.com/kr/hyogo/A2805/A280501/28005637/" target="_blank" rel="noopener">🔗 타베로그</a></div>
+      </div>
+      <div class="place-card">
+        <h3>키치후쿠 <span class="place-tag">튀김 · 히메지역</span></h3>
+        <p>슌노 덴푸라토 키세츠료우리 키치후쿠.</p>
+        <div class="place-links"><a href="https://tabelog.com/kr/hyogo/A2805/A280501/28053072/" target="_blank" rel="noopener">🔗 타베로그</a></div>
+      </div>
+
+      <div class="section-label" style="margin-bottom:-8px">저녁 (히메지역 근처)</div>
+      <div class="place-card">
+        <h3>겐 <span class="place-tag">선술집 · 코스</span></h3>
+        <p>오다시와 오사케 겐.</p>
+        <div class="place-links"><a href="https://www.hotpepper.jp/strJ004678838/" target="_blank" rel="noopener">🔗 핫페퍼</a></div>
+      </div>
+      <div class="place-card">
+        <h3>나미토 <span class="place-tag">사케 이자카야</span></h3>
+        <p>슌사이 토 니혼슈 나미토.</p>
+        <div class="place-links"><a href="https://tabelog.com/kr/hyogo/A2805/A280501/28077821/" target="_blank" rel="noopener">🔗 타베로그</a></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ MEMBERS ============ -->
+  <section class="view" id="view-members">
+    <div class="view-header">
+      <button class="back-btn" type="button" onclick="showView('home')" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="view-title">참가자 명단</span>
+    </div>
+    <div class="view-body">
+      <div class="member-sum">
+        <div class="stat"><b class="mono">12</b><span>합창</span></div>
+        <div class="stat"><b class="mono">5</b><span>관람</span></div>
+        <div class="stat"><b class="mono">17</b><span>오공 + 큰들</span></div>
+      </div>
+      <div class="info-card">
+        <div class="section-label">오늘공동체 · 11명</div>
+        <h3>합창 8명</h3>
+        <dl style="margin:0"><div class="kv-row"><dt>소프라노</dt><dd><b>김보라 · 이혜원</b></dd></div><div class="kv-row"><dt>알토</dt><dd><b>선주리 · 송다진 · 이지연</b></dd></div><div class="kv-row"><dt>테너</dt><dd><b>오봉엽</b></dd></div><div class="kv-row"><dt>베이스</dt><dd><b>황성욱 · 오완택</b></dd></div></dl>
+        <h3 style="margin-top:14px">관람 3명</h3>
+        <dl style="margin:0"><div class="kv-row"><dt>관람</dt><dd><b>정현아 · 조금상 · 홍정현</b></dd></div></dl>
+      </div>
+      <div class="info-card">
+        <div class="section-label">큰들 · 6명</div>
+        <h3>합창 4명</h3>
+        <dl style="margin:0"><div class="kv-row"><dt>소프라노</dt><dd><b>임경화 · 최명희</b></dd></div><div class="kv-row"><dt>베이스</dt><dd><b>김용창 · 황재홍</b></dd></div></dl>
+        <h3 style="margin-top:14px">관람 2명</h3>
+        <dl style="margin:0"><div class="kv-row"><dt>관람</dt><dd><b>전민규 · 무로하라 쿠미</b></dd></div></dl>
+      </div>
+      <div class="callout">한국 방문단은 서율모녀 2명까지 모두 19명이에요. 명단 변동은 현아샘을 거쳐 명희샘께 알려요.</div>
+    </div>
+  </section>
+
+  <!-- ============ SCORE VIEWER ============ -->
+  <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="v-title">
+    <div class="v-bar">
+      <button class="vbtn" type="button" id="v-close" aria-label="닫기">✕</button>
+      <div class="v-title"><b id="v-title"></b><span id="v-page"></span></div>
+      <div class="v-tools">
+        <button class="vbtn" type="button" id="v-out" aria-label="축소">−</button>
+        <span id="v-zoom">100%</span>
+        <button class="vbtn" type="button" id="v-in" aria-label="확대">+</button>
+        <button class="vbtn wide" type="button" id="v-img">이 쪽 이미지 저장</button>
+      </div>
+    </div>
+    <div class="v-scroll" id="v-scroll"><div class="v-pages" id="v-pages"></div></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  function showView(id){
+    document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
+    document.getElementById('view-' + id).classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  // ---------- Schedule data (오공 기준) ----------
+  var TRIP_YEAR = 2026, TRIP_MONTH = 12;
+  var SCHEDULE = [
+    { day:"4", label:"1일차 · 출국 · 최종연습", items:[
+      ["03:00","도봉 은공2호에서 콜밴 출발 → 인천공항", {tint:"gold"}],
+      ["07:15","인천 T2 출발 (에어서울 RS0301 · 오봉엽은 다른 항공편으로 합류)"],
+      ["09:05","간사이공항 T1 도착 · 입국수속 (입국 서류는 종이로)"],
+      ["11:10","리무진 버스로 히메지 이동 (서율모녀와 13명)"],
+      ["13:30","히메지 도착 · 호텔에 짐 맡기기"],
+      ["점심","오공끼리 점심 (식당 정하기 · 식당은 대체로 14:30까지만 해요)", {tint:"sky"}],
+      ["17:00","호텔 출발 → 걸어서 저녁식사 (로온 대접)", {tint:"sky"}],
+      ["18:45","합창 최종연습 · 한일 참가자 인사 (가톨릭 히메지교회)", {tint:"gold"}]
+    ]},
+    { day:"5", label:"2일차 · 오공 자유일정", items:[
+      ["오전","자유롭게 (호텔 조식 포함 · 점심은 각자)"],
+      ["14:00","히메지성 투어 (로온 가이드 3인과 함께 · 16:00까지)", {tint:"gold"}],
+      ["16:00","자유시간 (코코엔 단풍 · 성 일루미네이션 · 저녁은 「관광 · 맛집」 참고)", {tint:"leaf"}]
+    ]},
+    { day:"6", label:"3일차 · 공연 · 교류회 · 출국", items:[
+      ["아침","호텔 체크아웃 (짐 처리 방법은 따로 안내)"],
+      ["10:30","아크리에 히메지 집결 · 연습"],
+      ["12:40","전 출연자 인사 · 최종 리허설 (오케스트라와 30분)"],
+      ["13:00","점심 (로온 도시락) · 의상 갈아입고 대기"],
+      ["15:00","제9 합창 공연 (끝나면 바로 「아름다운 사람」)", {tint:"gold"}],
+      ["공연 후","교류회 (일본 참가자 200명과 식사 · 「후루사토」)", {tint:"sky"}],
+      ["이후","간사이공항으로 이동 (로온이 이동 도움)"]
+    ]},
+    { day:"7", label:"4일차 · 귀국", items:[
+      ["00:15","간사이 T1 출발 (아시아나 OZ0117)"],
+      ["02:15","인천 T2 도착 → 콜밴으로 도봉 (은공2호 도착)", {tint:"leaf"}]
+    ]}
+  ];
+  var WEEKDAY_KR = ["일","월","화","수","목","금","토"];
+  var currentSchedDay = null;
+  function splitTitleDetail(text){
+    var m = /^(.*?)\s*\(([^)]+)\)\s*$/.exec(text);
+    if (m) return { title: m[1], detail: m[2] };
+    return { title: text, detail: null };
+  }
+  function buildTimeline(){
+    var out = [];
+    SCHEDULE.forEach(function(day){
+      var dayNum = parseInt(day.day, 10);
+      day.items.forEach(function(it){
+        var m = /^(\d{1,2}):(\d{2})$/.exec(it[0] || '');
+        if (!m) return;
+        out.push({ dt: new Date(TRIP_YEAR, TRIP_MONTH - 1, dayNum, +m[1], +m[2]), day: dayNum, time: it[0], text: it[1] });
+      });
+    });
+    out.sort(function(a, b){ return a.dt - b.dt; });
+    return out;
+  }
+  function findNext(){
+    var tl = buildTimeline(), now = new Date();
+    for (var i = 0; i < tl.length; i++){ if (tl[i].dt > now) return tl[i]; }
+    return null;
+  }
+  function renderDayPills(){
+    var wrap = document.getElementById('day-pills');
+    wrap.innerHTML = '';
+    SCHEDULE.forEach(function(day){
+      var dayNum = parseInt(day.day, 10);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'day-pill' + (dayNum === currentSchedDay ? ' active' : '');
+      btn.textContent = '12/' + dayNum;
+      btn.onclick = function(){ currentSchedDay = dayNum; renderScheduleDay(); };
+      wrap.appendChild(btn);
+    });
+  }
+  function renderScheduleDay(){
+    renderDayPills();
+    var dayData = SCHEDULE.find(function(d){ return parseInt(d.day, 10) === currentSchedDay; });
+    var dObj = new Date(TRIP_YEAR, TRIP_MONTH - 1, currentSchedDay);
+    document.getElementById('day-date-label').textContent = TRIP_MONTH + '월 ' + currentSchedDay + '일 (' + WEEKDAY_KR[dObj.getDay()] + ') · ' + dayData.label;
+    var next = findNext();
+    document.getElementById('schedule-days').innerHTML = dayData.items.map(function(it){
+      var time = it[0] || '', text = it[1], meta = it[2] || {};
+      var sd = splitTitleDetail(text);
+      var isNext = next && next.day === currentSchedDay && next.time === time && next.text === text;
+      var cls = ['sched-card'];
+      if (isNext) cls.push('next-main'); else if (meta.tint) cls.push('tint-' + meta.tint);
+      return '<div class="sched-row"><div class="sched-time">' + time + '</div>' +
+        '<div class="' + cls.join(' ') + '"><div class="sched-body">' +
+        (isNext ? '<div class="sched-badge"><span class="dot"></span>지금 다음 일정</div>' : '') +
+        '<div class="sched-title">' + sd.title + '</div>' +
+        (sd.detail ? '<div class="sched-detail">' + sd.detail + '</div>' : '') +
+        '</div></div></div>';
+    }).join('');
+  }
+  function shortenText(t){ t = splitTitleDetail(t).title; return t.length > 16 ? t.slice(0, 16) + '…' : t; }
+  function updateHomeDynamic(){
+    var tl = buildTimeline(), now = new Date(), next = findNext();
+    var eyebrow = document.getElementById('day-eyebrow-text');
+    var start = new Date(TRIP_YEAR, TRIP_MONTH - 1, 4), end = tl[tl.length - 1].dt;
+    if (now < start){
+      eyebrow.textContent = 'D-' + Math.ceil((start - now) / 86400000) + ' · 히메지 第九 50회';
+    } else if (now > end){
+      eyebrow.textContent = '히메지 第九 · 다녀왔어요';
+    } else {
+      var d = next ? next.day : 7;
+      eyebrow.textContent = (d - 3) + '일차 · 히메지 第九 50회';
+    }
+    var nw = document.getElementById('next-widget-value'); if (nw) nw.textContent = next ? (next.day !== (now.getMonth() === 11 ? now.getDate() : -1) ? '12/' + next.day + ' ' : '') + next.time + '  ' + shortenText(next.text) : '여행이 마무리됐어요';
+  }
+  function initScheduleDefaultDay(){
+    var next = findNext();
+    currentSchedDay = next ? next.day : 4;
+    if (new Date() > buildTimeline().slice(-1)[0].dt) currentSchedDay = 4;
+  }
+  // ---------- Weather (tenki.jp 히메지시 예보 · 업데이트 때마다 여기만 바꿔요) ----------
+  var WEATHER = {
+    updated: "12/1 21시 예보",
+    days: {
+      4: { icon:"⛅", sky:"맑고 때때로 흐림", hi:15, lo:6,  pop:20 },
+      5: { icon:"🌤", sky:"맑다가 흐림",     hi:16, lo:5,  pop:40 },
+      6: { icon:"🌧", sky:"흐리고 때때로 비", hi:19, lo:12, pop:80, tip:"공연 날 우산 꼭 챙기세요" },
+      7: { icon:"🌧", sky:"흐리다 비",       hi:19, lo:15, pop:90 }
+    }
+  };
+  function todayTripDay(){
+    var now = new Date();
+    if (now.getFullYear() === TRIP_YEAR && now.getMonth() === TRIP_MONTH - 1 && WEATHER.days[now.getDate()]) return now.getDate();
+    return null;
+  }
+  function renderWeather(){
+    var t = todayTripDay();
+    document.getElementById('wx-src').textContent = WEATHER.updated + ' · tenki.jp에서 최신 보기 ↗';
+    var strip = document.getElementById('wx-strip');
+    strip.innerHTML = Object.keys(WEATHER.days).map(function(k){
+      var w = WEATHER.days[k];
+      return '<div class="wx-cell' + (+k === t ? ' today' : '') + '"><span class="wx-date">12/' + k + '</span><span class="wx-icon" aria-hidden="true">' + w.icon + '</span>' +
+        '<span class="wx-temp"><span class="hi">' + w.hi + '°</span> / <span class="lo">' + w.lo + '°</span></span><span class="wx-pop">비 ' + w.pop + '%</span></div>';
+    }).join('');
+    var d = t || 4, w = WEATHER.days[d];
+    document.getElementById('wx-pill').textContent = '히메지 ' + (t ? '오늘 ' : '12/' + d + ' ') + w.hi + '° / ' + w.lo + '°';
+  }
+  function renderDayWeather(){
+    var w = WEATHER.days[currentSchedDay], el = document.getElementById('wx-day');
+    if (!w){ el.innerHTML = ''; return; }
+    el.innerHTML = '<span class="wx-icon" aria-hidden="true">' + w.icon + '</span><div><b>' + w.sky + ' · 최고 ' + w.hi + '° / 최저 ' + w.lo + '°</b><br><span>비 올 확률 ' + w.pop + '%' + (w.tip ? ' · ' + w.tip : '') + ' · ' + WEATHER.updated + '</span></div>';
+  }
+  var _renderScheduleDay = renderScheduleDay;
+  renderScheduleDay = function(){ _renderScheduleDay(); renderDayWeather(); };
+
+  renderWeather();
+  updateHomeDynamic();
+  initScheduleDefaultDay();
+  renderScheduleDay();
+
+  // ---------- Packing checklist (이 기기에만 기억) ----------
+  (function(){
+    var boxes = [].slice.call(document.querySelectorAll('#view-packing input[type=checkbox]'));
+    var key = 'himeji-pack', saved = {};
+    try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch(e){}
+    function update(){
+      var n = boxes.filter(function(b){ return b.checked; }).length;
+      document.getElementById('progress').textContent = n + ' / ' + boxes.length + ' 챙김';
+    }
+    boxes.forEach(function(b){
+      b.checked = !!saved[b.id];
+      b.addEventListener('change', function(){
+        saved[b.id] = b.checked;
+        try { localStorage.setItem(key, JSON.stringify(saved)); } catch(e){}
+        update();
+      });
+    });
+    update();
+  })();
+
+  // ---------- Copy address ----------
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var txt = btn.getAttribute('data-copy');
+      var done = function(){ btn.textContent = '복사됨'; setTimeout(function(){ btn.textContent = '주소 복사'; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done, function(){ btn.textContent = txt; });
+      } else { btn.textContent = txt; }
+    });
+  });
+
+  // ---------- Score viewer ----------
+  var SCORES = {
+    beautiful:{ title:'아름다운 사람', pages:[1,2,3,4,5,6,7,8,9,10].map(function(n){ return 'scores/beautiful-' + (n < 10 ? '0' + n : n) + '.jpg'; }), file:'아름다운 사람' },
+    furusato:{ title:'후루사토 (고향)', pages:['scores/furusato.jpg'], file:'후루사토' }
+  };
+  var viewer = document.getElementById('viewer'), pagesEl = document.getElementById('v-pages'), scroller = document.getElementById('v-scroll');
+  var zoomEl = document.getElementById('v-zoom'), pageEl = document.getElementById('v-page');
+  var cur = null, zoom = 1, lastFocus = null;
+  function setZoom(z, keepCenter){
+    var oldW = pagesEl.scrollWidth, oldH = pagesEl.scrollHeight;
+    var cx = (scroller.scrollLeft + scroller.clientWidth / 2) / (oldW || 1), cy = (scroller.scrollTop + scroller.clientHeight / 2) / (oldH || 1);
+    zoom = Math.min(4, Math.max(1, Math.round(z * 100) / 100));
+    pagesEl.style.maxWidth = (900 * zoom) + 'px';
+    pagesEl.style.width = (100 * zoom) + '%';
+    zoomEl.textContent = Math.round(zoom * 100) + '%';
+    if (keepCenter){
+      scroller.scrollLeft = cx * pagesEl.scrollWidth - scroller.clientWidth / 2;
+      scroller.scrollTop = cy * pagesEl.scrollHeight - scroller.clientHeight / 2;
+    }
+  }
+  function currentPage(){
+    var imgs = pagesEl.querySelectorAll('img'), mid = scroller.scrollTop + scroller.clientHeight / 3, idx = 0;
+    for (var i = 0; i < imgs.length; i++){ if (imgs[i].offsetTop <= mid) idx = i; }
+    return idx;
+  }
+  function updatePage(){
+    if (!cur) return;
+    var n = SCORES[cur].pages.length;
+    pageEl.textContent = n > 1 ? (currentPage() + 1) + ' / ' + n + '쪽' : '1쪽';
+  }
+  function openViewer(key){
+    cur = key; lastFocus = document.activeElement;
+    var s = SCORES[key];
+    document.getElementById('v-title').textContent = s.title;
+    pagesEl.innerHTML = '';
+    s.pages.forEach(function(src, i){
+      var im = document.createElement('img'); im.src = src; im.alt = s.title + ' ' + (i + 1) + '쪽';
+      im.addEventListener('dblclick', function(){ setZoom(zoom > 1 ? 1 : 2, true); });
+      pagesEl.appendChild(im);
+    });
+    viewer.hidden = false; document.body.classList.add('locked');
+    scroller.scrollTop = 0; scroller.scrollLeft = 0; setZoom(1, false); updatePage();
+    document.getElementById('v-close').focus();
+  }
+  function closeViewer(){
+    viewer.hidden = true; document.body.classList.remove('locked'); cur = null;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-open]').forEach(function(b){ b.addEventListener('click', function(){ openViewer(b.getAttribute('data-open')); }); });
+  document.getElementById('v-close').addEventListener('click', closeViewer);
+  document.getElementById('v-in').addEventListener('click', function(){ setZoom(zoom + 0.5, true); });
+  document.getElementById('v-out').addEventListener('click', function(){ setZoom(zoom - 0.5, true); });
+  scroller.addEventListener('scroll', updatePage, {passive:true});
+  document.addEventListener('keydown', function(e){
+    if (viewer.hidden) return;
+    if (e.key === 'Escape') closeViewer();
+    else if (e.key === '+' || e.key === '=') setZoom(zoom + 0.5, true);
+    else if (e.key === '-') setZoom(zoom - 0.5, true);
+  });
+  var pinch = null;
+  scroller.addEventListener('touchstart', function(e){
+    if (e.touches.length === 2){ var dx = e.touches[0].clientX - e.touches[1].clientX, dy = e.touches[0].clientY - e.touches[1].clientY; pinch = { d: Math.hypot(dx, dy), z: zoom }; }
+  }, {passive:true});
+  scroller.addEventListener('touchmove', function(e){
+    if (pinch && e.touches.length === 2){ e.preventDefault(); var dx = e.touches[0].clientX - e.touches[1].clientX, dy = e.touches[0].clientY - e.touches[1].clientY; setZoom(pinch.z * Math.hypot(dx, dy) / pinch.d, true); }
+  }, {passive:false});
+  scroller.addEventListener('touchend', function(e){ if (e.touches.length < 2) pinch = null; });
+
+  // ---------- Downloads ----------
+  var dlPromise = new Promise(function(resolve){
+    var tries = 0;
+    (function wait(){
+      if (window.claude && window.claude.use){ window.claude.use('downloads').then(resolve, function(){ resolve(null); }); return; }
+      if (++tries > 1){ resolve(null); return; }
+      setTimeout(wait, 100);
+    })();
+  });
+  var note = document.getElementById('dl-note');
+  var dlBtns = [].slice.call(document.querySelectorAll('[data-save]')).concat([document.getElementById('v-img')]);
+  dlPromise.then(function(d){
+    if (!d){ /* 일반 웹사이트: 브라우저 다운로드 사용 */; }
+  }, function(){});
+  function loadImg(src){
+    return new Promise(function(res, rej){ var im = new Image(); im.onload = function(){ res(im); }; im.onerror = rej; im.src = src; });
+  }
+  function buildPdf(key){
+    if (!window.jspdf || !window.jspdf.jsPDF) return Promise.reject({ code:'fetch' });
+    var s = SCORES[key];
+    return Promise.all(s.pages.map(loadImg)).then(function(imgs){
+      var doc = new window.jspdf.jsPDF({ unit:'mm', format:'a4', compress:true });
+      imgs.forEach(function(im, i){
+        if (i) doc.addPage('a4', 'portrait');
+        var pw = 210, ph = 297, r = Math.min(pw / im.naturalWidth, ph / im.naturalHeight);
+        var w = im.naturalWidth * r, h = im.naturalHeight * r;
+        doc.addImage(im, 'JPEG', (pw - w) / 2, (ph - h) / 2, w, h);
+      });
+      return doc.output('blob');
+    });
+  }
+  function getData(url){
+    if (url.indexOf('pdf:') === 0) return buildPdf(url.slice(4));
+    return fetch(url).then(function(r){ if (!r.ok) throw { code:'fetch' }; return r.blob(); });
+  }
+  function saveFile(btn, url, name){
+    var label = btn.textContent;
+    btn.disabled = true; btn.textContent = '준비 중…';
+    var restore = function(t){ btn.textContent = t || label; btn.disabled = false; if (t) setTimeout(function(){ btn.textContent = label; }, 2000); };
+    Promise.all([dlPromise, getData(url)]).then(function(res){
+      var d = res[0]; if (!d){ var u = URL.createObjectURL(res[1]); var a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 10000); restore('저장됨'); return; }
+      return d.save({ filename:name, data:res[1] }).then(function(){ restore('저장됨'); }, function(err){
+        var c = err && err.code;
+        restore(c === 'declined' ? null : c === 'rate_limited' ? '잠시 후 다시' : c === 'host_unavailable' ? '브라우저에서 열어 주세요' : '저장 실패');
+      });
+    }).catch(function(){ restore('불러오기 실패'); });
+  }
+  document.querySelectorAll('[data-save]').forEach(function(b){
+    b.addEventListener('click', function(){ saveFile(b, b.getAttribute('data-save'), b.getAttribute('data-name')); });
+  });
+  document.getElementById('v-img').addEventListener('click', function(){
+    if (!cur) return; var s = SCORES[cur], i = currentPage();
+    saveFile(this, s.pages[i], s.file + (s.pages.length > 1 ? '_' + (i + 1) + '쪽' : '') + '.jpg');
+  });
+
+  // ---------- Install (Add to Home Screen) ----------
+  var deferredInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferredInstallPrompt = e;
+    var btn = document.getElementById('install-native-btn'); if (btn) btn.style.display = 'flex';
+  });
+  function openInstallModal(){
+    var ua = navigator.userAgent || '';
+    document.querySelectorAll('.os-steps').forEach(function(el){ el.classList.remove('active'); });
+    if (/iPhone|iPad|iPod/i.test(ua)) document.getElementById('steps-ios').classList.add('active');
+    else if (/Android/i.test(ua)) document.getElementById('steps-android').classList.add('active');
+    else document.getElementById('steps-etc').classList.add('active');
+    document.getElementById('install-modal').classList.add('open');
+  }
+  function closeInstallModal(){ document.getElementById('install-modal').classList.remove('open'); }
+  function nativeInstall(){
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(function(){
+      deferredInstallPrompt = null;
+      var btn = document.getElementById('install-native-btn'); if (btn) btn.style.display = 'none';
+      closeInstallModal();
+    });
+  }
+</script>
+
+</body>
+</html>
