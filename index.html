@@ -135,6 +135,29 @@
   .step-row{ display:flex; gap:10px; font-size:13.5px; line-height:1.6; align-items:flex-start; }
   .step-num{ flex:none; width:22px; height:22px; border-radius:50%; background:var(--ink); color:var(--bg); font-family:"IBM Plex Mono",monospace; font-size:11px; font-weight:600; display:flex; align-items:center; justify-content:center; margin-top:1px; }
   .native-install-btn{ display:none; width:100%; margin-top:6px; align-items:center; justify-content:center; gap:8px; background:var(--ink); color:var(--bg); border:none; border-radius:12px; padding:13px; cursor:pointer; font-family:inherit; font-size:14px; font-weight:700; }
+  .exp-sum{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .exp-sum .stat{ background:var(--surface); border-radius:16px; padding:12px 10px; box-shadow:var(--shadow-soft); text-align:center; }
+  .exp-sum .stat b{ display:block; font-size:16px; }
+  .exp-sum .stat span{ font-size:11.5px; color:var(--ink-dim); }
+  .exp-sum .stat small{ display:block; font-size:11px; color:var(--ink-dim); margin-top:2px; }
+  .exp-form{ display:grid; gap:8px; }
+  .exp-form label{ font-size:12px; font-weight:800; color:var(--ink); display:grid; gap:4px; }
+  .exp-form select,.exp-form input{ font:inherit; font-size:15px; padding:10px 12px; border-radius:12px; border:1px solid var(--border); background:var(--bg); color:var(--ink); width:100%; box-sizing:border-box; }
+  .exp-row2{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; }
+  .exp-btn{ background:var(--ink); color:var(--bg); border:none; border-radius:12px; padding:12px; font:inherit; font-size:14px; font-weight:800; cursor:pointer; }
+  .exp-btn:disabled{ opacity:.5; cursor:default; }
+  .exp-item{ padding:9px 0; border-top:1px solid var(--border); font-size:13px; }
+  .exp-item:first-child{ border-top:none; }
+  .exp-item-top{ display:flex; justify-content:space-between; gap:8px; }
+  .exp-item-top b{ font-weight:700; }
+  .exp-bar{ height:6px; border-radius:99px; background:var(--surface-2); margin-top:5px; overflow:hidden; }
+  .exp-bar i{ display:block; height:100%; background:var(--pine); border-radius:99px; }
+  .exp-bar i.over{ background:var(--alert); }
+  .exp-entry{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 10px; padding:10px 0; border-top:1px solid var(--border); font-size:13px; align-items:center; }
+  .exp-entry:first-child{ border-top:none; }
+  .exp-entry .meta{ color:var(--ink-dim); font-size:12px; }
+  .exp-del{ border:none; background:var(--surface-2); color:var(--ink-dim); border-radius:8px; padding:4px 8px; font:inherit; font-size:11.5px; cursor:pointer; }
+  .exp-status{ font-size:12px; color:var(--ink-dim); }
   .modal-note{ margin-top:16px; font-size:12px; color:var(--ink-dim); line-height:1.6; background:var(--surface-2); border-radius:10px; padding:10px 12px; }
 
   /* ---------- Subview shell ---------- */
@@ -376,6 +399,11 @@
         <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9.5" r="2.3"/><path d="M15.5 14.3c2.6-.4 5 1.4 5 4.2"/></svg></span>
         <span class="card-title">참가자 명단</span>
         <span class="card-sub">오공 12 · 큰들 6 · 방 배치</span>
+      </button>
+      <button class="card" data-cat="gold" type="button" onclick="showView('expense')">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M7 9.5v5M17 9.5v5"/></svg></span>
+        <span class="card-title">예산 · 지출</span>
+        <span class="card-sub">단체 현금 22만 엔</span>
       </button>
     </div>
 
@@ -811,6 +839,48 @@
     </div>
   </section>
 
+  <!-- ============ EXPENSE ============ -->
+  <section class="view" id="view-expense">
+    <div class="view-header">
+      <button class="back-btn" type="button" onclick="showView('home')" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="view-title">예산 · 지출</span>
+    </div>
+    <div class="view-body">
+      <div class="exp-sum">
+        <div class="stat"><span>예산</span><b class="mono" id="exp-budget">220,000엔</b><small class="mono" id="exp-budget-w"></small></div>
+        <div class="stat"><span>쓴 돈</span><b class="mono" id="exp-spent">0엔</b><small class="mono" id="exp-spent-w"></small></div>
+        <div class="stat"><span>남은 돈</span><b class="mono" id="exp-left">220,000엔</b><small class="mono" id="exp-left-w"></small></div>
+      </div>
+      <div class="info-card" id="exp-form-card">
+        <div class="section-label">지출 적기</div>
+        <form class="exp-form" id="exp-form" autocomplete="off">
+          <label>항목<select id="exp-item"></select></label>
+          <div class="exp-row2">
+            <label>금액 (엔)<input id="exp-amount" type="number" inputmode="numeric" min="1" step="1" placeholder="예: 16500" required></label>
+            <label>지출자<select id="exp-payer"></select></label>
+          </div>
+          <label>메모 (선택)<input id="exp-memo" type="text" maxlength="60" placeholder="예: 식당 이름, 인원"></label>
+          <button class="exp-btn" id="exp-submit" type="submit">추가하기</button>
+          <div class="exp-status" id="exp-status"></div>
+        </form>
+      </div>
+      <div class="callout" id="exp-offline" hidden></div>
+      <div class="info-card">
+        <div class="section-label">항목별 예산 · 실제</div>
+        <div id="exp-items"></div>
+      </div>
+      <div class="info-card">
+        <div class="section-label">지출자별 합계 · 정산용</div>
+        <div id="exp-payers"><div class="exp-status">아직 기록이 없어요.</div></div>
+      </div>
+      <div class="info-card">
+        <div class="section-label">지출 기록</div>
+        <div id="exp-list"><div class="exp-status">아직 기록이 없어요.</div></div>
+      </div>
+      <div class="callout">원화는 100엔 = 825원(12/2 기준)으로 계산했어요. 나중에 실제 쓴 돈을 인원대로 나눠서 청구해요.</div>
+    </div>
+  </section>
+
   <!-- ============ SCORE VIEWER ============ -->
   <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="v-title">
     <div class="v-bar">
@@ -1202,6 +1272,146 @@
     });
   }
 </script>
+<script>
+(function(){
+  var RATE = 8.25; // 1엔 = 8.25원 (100엔 825원, 12/2 기준)
+  var ARTIFACT_URL = 'https://claude.ai/artifact/MbXCPfvyy1dpvN4NPGHuwo';
+  var ITEMS = [
+    ['limo','교통','12/4 리무진 (11명)',41800],
+    ['bus','교통','12/5 버스+로프웨이 세트',20400],
+    ['castle','관광','히메지성+코코엔 세트',31200],
+    ['lit','관광','문학관',4800],
+    ['guide','관광','로온 가이드 3명 입장료',7800],
+    ['l1204','식비','12/4 점심',16500],
+    ['l1205','식비','12/5 점심',18000],
+    ['d1205','식비','12/5 저녁',30000],
+    ['s1204','간식','12/4 간식',7700],
+    ['cafe','간식','12/5 카페',8400],
+    ['night','간식','12/5 나눔 간식',5000],
+    ['s1206','간식','12/6 공항 간식',8800],
+    ['etc','예비비','예비비 · 기타',19600]
+  ];
+  var PAYERS = ['정현아','황성욱','김보라','이혜원','김정연','이지연','송다진','선주리','오완택','오봉엽','조금상','홍정현'];
+  var TOTAL = ITEMS.reduce(function(s,x){return s+x[3];},0);
+  var entries = [];
+  var db = null, canWrite = true;
+  function yen(n){ return Math.round(n).toLocaleString('ko-KR') + '엔'; }
+  function won(n){ return '≈ ' + (Math.round(n*RATE/100)*100).toLocaleString('ko-KR') + '원'; }
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function itemLabel(id){ for(var i=0;i<ITEMS.length;i++){ if(ITEMS[i][0]===id) return ITEMS[i][2]; } return '기타'; }
+
+  var selItem = document.getElementById('exp-item'), selPayer = document.getElementById('exp-payer');
+  ITEMS.forEach(function(x){ var o=el('option',null,x[1]+' · '+x[2]); o.value=x[0]; selItem.appendChild(o); });
+  PAYERS.forEach(function(p){ var o=el('option',null,p); o.value=p; selPayer.appendChild(o); });
+
+  function render(){
+    var spent = 0, byItem = {}, byPayer = {};
+    entries.forEach(function(e){ var a=Number(e.amount)||0; spent+=a; byItem[e.item]=(byItem[e.item]||0)+a; byPayer[e.payer]=(byPayer[e.payer]||0)+a; });
+    document.getElementById('exp-budget').textContent = yen(TOTAL);
+    document.getElementById('exp-budget-w').textContent = won(TOTAL);
+    document.getElementById('exp-spent').textContent = yen(spent);
+    document.getElementById('exp-spent-w').textContent = won(spent);
+    var left = TOTAL - spent;
+    var leftEl = document.getElementById('exp-left');
+    leftEl.textContent = yen(left); leftEl.style.color = left < 0 ? 'var(--alert)' : '';
+    document.getElementById('exp-left-w').textContent = won(left);
+
+    var box = document.getElementById('exp-items'); box.textContent='';
+    ITEMS.forEach(function(x){
+      var used = byItem[x[0]]||0;
+      var row = el('div','exp-item');
+      var top = el('div','exp-item-top');
+      top.appendChild(el('b',null,x[2]));
+      top.appendChild(el('span','mono',yen(used)+' / '+yen(x[3])));
+      row.appendChild(top);
+      var bar = el('div','exp-bar'), fill = el('i', used > x[3] ? 'over' : '');
+      fill.style.width = Math.min(100, x[3] ? used/x[3]*100 : 0) + '%';
+      bar.appendChild(fill); row.appendChild(bar);
+      box.appendChild(row);
+    });
+
+    var pb = document.getElementById('exp-payers'); pb.textContent='';
+    var names = Object.keys(byPayer);
+    if(!names.length){ pb.appendChild(el('div','exp-status','아직 기록이 없어요.')); }
+    names.sort(function(a,b){return byPayer[b]-byPayer[a];}).forEach(function(n){
+      var r = el('div','exp-item'); var t = el('div','exp-item-top');
+      t.appendChild(el('b',null,n)); t.appendChild(el('span','mono',yen(byPayer[n])+'  '+won(byPayer[n])));
+      r.appendChild(t); pb.appendChild(r);
+    });
+
+    var lb = document.getElementById('exp-list'); lb.textContent='';
+    if(!entries.length){ lb.appendChild(el('div','exp-status','아직 기록이 없어요.')); }
+    entries.forEach(function(e){
+      var r = el('div','exp-entry');
+      var left = el('div');
+      left.appendChild(el('div',null,itemLabel(e.item)+' · '+yen(Number(e.amount)||0)));
+      var when = e.createdAt ? new Date(e.createdAt) : null;
+      var meta = (e.payer||'') + (when ? ' · '+(when.getMonth()+1)+'/'+when.getDate()+' '+String(when.getHours()).padStart(2,'0')+':'+String(when.getMinutes()).padStart(2,'0') : '') + (e.memo ? ' · '+e.memo : '');
+      left.appendChild(el('div','meta',meta));
+      r.appendChild(left);
+      if(db && canWrite){
+        var d = el('button','exp-del','삭제'); d.type='button';
+        d.addEventListener('click', function(){
+          if(!confirm(itemLabel(e.item)+' '+yen(Number(e.amount)||0)+' 기록을 지울까요?')) return;
+          d.disabled = true;
+          db.collection('expenses').doc(e._id).delete().catch(function(){ d.disabled=false; alert('지우지 못했어요. 다시 해 주세요.'); });
+        });
+        r.appendChild(d);
+      } else { r.appendChild(el('span')); }
+      lb.appendChild(r);
+    });
+  }
+
+  function setOffline(msg, withLink){
+    var c = document.getElementById('exp-offline'); c.hidden = false; c.textContent = msg;
+    if(withLink){ c.appendChild(document.createTextNode(' ')); var a = el('a',null,'지출 기록 열기'); a.href = ARTIFACT_URL; a.target='_blank'; a.rel='noopener'; c.appendChild(a); }
+  }
+  function lockForm(){ canWrite = false; document.getElementById('exp-form-card').hidden = true; render(); }
+
+  render();
+
+  document.getElementById('exp-form').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var st = document.getElementById('exp-status');
+    if(!db){ st.textContent = '지금은 저장할 수 없어요. 아래 링크로 열어 주세요.'; return; }
+    var amt = Math.round(Number(document.getElementById('exp-amount').value));
+    if(!(amt > 0)){ st.textContent = '금액을 적어 주세요.'; return; }
+    var btn = document.getElementById('exp-submit'); btn.disabled = true; st.textContent = '저장하는 중…';
+    db.collection('expenses').add({
+      item: selItem.value, amount: amt, payer: selPayer.value,
+      memo: document.getElementById('exp-memo').value.trim().slice(0,60),
+      createdAt: new Date().toISOString()
+    }).then(function(){
+      st.textContent = '추가했어요.'; document.getElementById('exp-amount').value=''; document.getElementById('exp-memo').value='';
+    }).catch(function(err){
+      if(err && err.code === 'invalid_argument'){ st.textContent = '이 링크에서는 볼 수만 있어요.'; lockForm(); }
+      else st.textContent = '저장하지 못했어요. 잠시 뒤 다시 해 주세요.';
+    }).then(function(){ btn.disabled = false; });
+  });
+
+  if(!window.claude || typeof window.claude.use !== 'function'){
+    document.getElementById('exp-form-card').hidden = true;
+    setOffline('여기서는 예산만 보여요. 실제 지출 기록은 Claude 링크에서 함께 적고 볼 수 있어요.', true);
+    return;
+  }
+  var loadTimer = setTimeout(function(){ setOffline('지출 기록을 아직 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'); }, 10000);
+  window.claude.use('db').then(function(d){
+    if(!d){ clearTimeout(loadTimer); document.getElementById('exp-form-card').hidden = true; setOffline('지출 기록은 Claude에 로그인하면 볼 수 있어요.'); return; }
+    db = d;
+    window.claude.use('user').then(function(u){
+      if(u && typeof u.can === 'function'){ return u.can('data.write').then(function(ok){ if(ok === false) lockForm(); }); }
+    }).catch(function(){});
+    db.collection('expenses').orderBy('createdAt','desc').onSnapshot(function(snap){
+      if(!snap.metadata.fromCache){ clearTimeout(loadTimer); document.getElementById('exp-offline').hidden = true; }
+      entries = snap.docs.map(function(s){ var x = Object.assign({}, s.data()); x._id = s.id; return x; });
+      render();
+    }, function(){
+      clearTimeout(loadTimer); setOffline('지출 기록을 불러오지 못했어요.');
+    });
+  });
+})();
+</script>
+
 
 </body>
 </html>
