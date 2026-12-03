@@ -229,6 +229,9 @@
   .score-body{ display:flex; flex-direction:column; gap:8px; min-width:0; }
   .score-body p{ margin:0; font-size:13px; color:var(--ink-dim); line-height:1.6; }
   .score-body audio{ width:100%; height:36px; }
+  .part-row{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 6px; }
+  .part-btn{ border:1px solid var(--border); background:var(--surface); color:var(--ink); font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px; cursor:pointer; }
+  .part-btn.active{ background:var(--sky); border-color:var(--sky); color:#fff; }
   .viewer{ position:fixed; inset:0; z-index:60; background:#2A2D33; display:flex; flex-direction:column; }
   .v-bar{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; background:#16181C; color:#F2F3F5;
     padding:calc(env(safe-area-inset-top,0px) + 8px) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px)); }
@@ -543,8 +546,15 @@
         <button class="thumb" type="button" data-open="beautiful" aria-label="아름다운 사람 악보 크게 보기"><img src="scores/beautiful-03.jpg" alt="아름다운 사람 악보 미리보기" loading="lazy"></button>
         <div class="score-body">
           <h3 style="margin:0">아름다운 사람</h3>
-          <p>제9 끝나고 오케스트라와 다 같이 (일본어). 한글 발음 들어간 악보 10쪽.</p>
-          <audio controls preload="none" src="scores/beautiful.mp3"></audio>
+          <p>제9 끝나고 오케스트라와 다 같이 (일본어). 한글 발음 들어간 악보 10쪽. 아래에서 내 파트를 골라 들어 보세요.</p>
+          <div class="part-row" id="part-row">
+            <button class="part-btn active" type="button" data-src="scores/beautiful.mp3">전체</button>
+            <button class="part-btn" type="button" data-src="scores/beautiful-s.mp3">소프라노</button>
+            <button class="part-btn" type="button" data-src="scores/beautiful-a.mp3">알토</button>
+            <button class="part-btn" type="button" data-src="scores/beautiful-t.mp3">테너</button>
+            <button class="part-btn" type="button" data-src="scores/beautiful-b.mp3">베이스</button>
+          </div>
+          <audio controls preload="none" src="scores/beautiful.mp3" id="beautiful-audio"></audio>
           <div class="btn-row">
             <button class="chip-btn primary" type="button" data-open="beautiful">크게 보기</button>
             <button class="chip-btn" type="button" data-save="pdf:beautiful" data-name="아름다운 사람_한글발음.pdf">PDF 저장</button>
@@ -780,6 +790,15 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.part-btn');
+    if (!b) return;
+    var au = document.getElementById('beautiful-audio');
+    var playing = !au.paused;
+    document.querySelectorAll('.part-btn').forEach(function(x){ x.classList.toggle('active', x === b); });
+    au.src = b.getAttribute('data-src');
+    if (playing) au.play();
+  });
   function showView(id){
     document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
     document.getElementById('view-' + id).classList.add('active');
