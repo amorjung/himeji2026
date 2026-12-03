@@ -168,6 +168,10 @@
   .sched-card.tint-leaf{ background:var(--tint-leaf); }
   .sched-card.tint-sky{ background:var(--tint-sky); }
   .sched-card.tint-gold{ background:var(--tint-gold); }
+  a.sched-card{ display:block; color:inherit; text-decoration:none; }
+  a.sched-card:active{ transform:scale(.98); }
+  .sched-go{ display:inline-block; margin-top:8px; font-size:12px; font-weight:700; color:var(--sky); background:rgba(255,255,255,.6); padding:4px 10px; border-radius:999px; }
+  .sched-card.next-main .sched-go{ color:#fff; background:rgba(255,255,255,.18); }
 
   /* ---------- Cards & lists ---------- */
   .info-card{ background:var(--surface); border-radius:20px; padding:18px; box-shadow:var(--shadow-soft); }
@@ -767,15 +771,15 @@
     { day:"5", label:"2일차 · 쇼사산 · 히메지성", items:[
       ["07:30","아침 식사 (호텔 조식)"],
       ["08:30","개인 정비"],
-      ["09:00","숙소 → 신키 버스 정류장 (히메지역 앞 안내소 · 큐엘 히메지 1층 · 버스 왕복+로프웨이 세트 1인 1,700엔)"],
+      ["09:00","숙소 → 신키 버스 정류장 (히메지역 앞 안내소 · 큐엘 히메지 1층 · 버스 왕복+로프웨이 세트 1인 1,700엔)", {url:"https://visit-himeji.com/ko/travel-info/shoshazan-ropeway-ticket-set/", link:"버스+로프웨이 세트권 안내"}],
       ["09:30","버스로 쇼사산 이동 (매시 00 · 15 · 30 · 45분 출발 · 10:00쯤 도착)"],
-      ["10:00","쇼사산 로프웨이 · 엔교지 (12:00까지)", {tint:"leaf"}],
+      ["10:00","쇼사산 로프웨이 · 엔교지 (12:00까지)", {tint:"leaf", url:"https://www.mt-shosha.info/kr.html", link:"쇼사산 로프웨이 사이트"}],
       ["12:30","쇼사산 → 히메지성 (히메지성 근처 정류장 하차)"],
       ["13:00","점심 식사"],
       ["14:00","히메지성 관람 (로온 가이드 3인과 함께 · 16:00까지 · 입장 2,500엔, 코코엔 포함 세트 2,600엔)", {tint:"gold"}],
       ["16:00","히메지 문학관 · 카페 · 코코엔 (문학관은 안도 다다오 건축 · 400엔 / 코코엔 단풍 축제)", {tint:"leaf"}],
       ["19:00","저녁 식사 (히메지성 근처)", {tint:"sky"}],
-      ["20:00","성 일루미네이션 → 숙소 (산노마루 광장 · 오테마에 거리 지나 편의점 들러 걸어서)"],
+      ["20:00","성 일루미네이션 → 숙소 (산노마루 광장 · 오테마에 거리 지나 편의점 들러 걸어서)", {url:"https://www.himeji-kanko.jp/event/2002/", link:"일루미네이션 안내"}],
       ["21:00","개인 정비"],
       ["21:30","나눔"],
       ["23:00","취침", {tint:"leaf"}]
@@ -844,12 +848,16 @@
       var isNext = next && next.day === currentSchedDay && next.time === time && next.text === text;
       var cls = ['sched-card'];
       if (isNext) cls.push('next-main'); else if (meta.tint) cls.push('tint-' + meta.tint);
+      if (meta.url) cls.push('sched-link');
+      var tag = meta.url ? 'a' : 'div';
+      var attrs = meta.url ? ' href="' + meta.url + '" target="_blank" rel="noopener"' : '';
       return '<div class="sched-row"><div class="sched-time">' + time + '</div>' +
-        '<div class="' + cls.join(' ') + '"><div class="sched-body">' +
+        '<' + tag + ' class="' + cls.join(' ') + '"' + attrs + '><div class="sched-body">' +
         (isNext ? '<div class="sched-badge"><span class="dot"></span>지금 다음 일정</div>' : '') +
         '<div class="sched-title">' + sd.title + '</div>' +
         (sd.detail ? '<div class="sched-detail">' + sd.detail + '</div>' : '') +
-        '</div></div></div>';
+        (meta.url ? '<div class="sched-go">' + (meta.link || '사이트 보기') + ' ↗</div>' : '') +
+        '</div></' + tag + '></div>';
     }).join('');
   }
   function shortenText(t){ t = splitTitleDetail(t).title; return t.length > 16 ? t.slice(0, 16) + '…' : t; }
